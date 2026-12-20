@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secretaria de Assistência Social — Ambiente 3D</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header id="topbar-root"></header>
+
+      <div class="workspace">
+        <aside id="sidebar-root" class="sidebar"></aside>
+
+        <main class="viewport-area">
+          <div id="canvas-container" class="canvas-container" tabindex="0"></div>
+
+          <div id="loading-overlay" class="overlay-card is-visible" aria-live="polite">
+            <div class="spinner"></div>
+            <p class="overlay-title">Carregando cenário 3D...</p>
+            <p class="overlay-subtitle">Verificando /models/secretaria.glb e montando a cena.</p>
+          </div>
+
+          <div id="demo-banner" class="demo-banner" hidden>
+            <span class="demo-dot"></span>
+            <span>
+              <strong>Cenário Provisório de Demonstração:</strong> arquivo
+              <code>/models/secretaria.glb</code> não encontrado. Exibindo geometria de teste.
+            </span>
+          </div>
+
+          <div id="error-toast" class="error-toast" hidden role="alert">
+            <span id="error-toast-text"></span>
+            <button id="error-toast-close" type="button" aria-label="Fechar aviso">×</button>
+          </div>
+
+          <div class="camera-controls" aria-label="Controles de câmera">
+            <button id="btn-reset-view" class="btn btn-primary" type="button" title="Retornar à visão geral">
+              Visão Geral
+            </button>
+            <button id="btn-zoom-in" class="btn btn-ghost" type="button" title="Aproximar">
+              + Zoom
+            </button>
+            <button id="btn-zoom-out" class="btn btn-ghost" type="button" title="Afastar">
+              − Zoom
+            </button>
+            <button id="btn-top-view" class="btn btn-ghost" type="button" title="Vista superior">
+              Planta
+            </button>
+            <button id="btn-pan-left" class="btn btn-ghost" type="button" title="Mover esquerda">
+              ←
+            </button>
+            <button id="btn-pan-right" class="btn btn-ghost" type="button" title="Mover direita">
+              →
+            </button>
+          </div>
+        </main>
+
+        <aside id="info-panel-root" class="info-panel" aria-live="polite"></aside>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
